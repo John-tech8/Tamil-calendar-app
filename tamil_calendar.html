@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>தமிழ் பஞ்சாங்கம் 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@300;400;600;700;900&family=Noto+Serif+Tamil:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #FF6B00;
+    --deep-red: #8B1A1A;
+    --gold: #D4A017;
+    --gold-light: #F5C842;
+    --cream: #FFF8E7;
+    --dark-bg: #1A0A00;
+    --card-bg: #2D1200;
+    --text-light: #FFF3D4;
+    --text-muted: #C9A86C;
+    --border-gold: rgba(212,160,23,0.4);
+    --amavasai: #6B21A8;
+    --pournami: #1E40AF;
+    --festival: #065F46;
+    --hero: #92400E;
+    --bad-red: #DC2626;
+    --good-green: #16A34A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark-bg);
+    color: var(--text-light);
+    font-family: 'Noto Sans Tamil', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse at top, #3D1500 0%, transparent 60%),
+      radial-gradient(ellipse at bottom, #1A0800 0%, transparent 60%);
+  }
+
+  /* HEADER */
+  .site-header {
+    text-align: center;
+    padding: 2rem 1rem 1rem;
+    position: relative;
+    border-bottom: 1px solid var(--border-gold);
+    background: linear-gradient(180deg, rgba(255,107,0,0.15) 0%, transparent 100%);
+  }
+  .header-ornament {
+    font-size: 1.2rem;
+    color: var(--gold);
+    letter-spacing: 0.5em;
+    opacity: 0.7;
+    margin-bottom: 0.3rem;
+  }
+  .site-title {
+    font-family: 'Noto Serif Tamil', serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold-light), var(--saffron), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    line-height: 1.2;
+  }
+  .site-subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 0.3rem;
+    letter-spacing: 0.1em;
+  }
+  .today-slogan {
+    margin-top: 0.8rem;
+    color: var(--gold-light);
+    font-size: 0.9rem;
+    font-style: italic;
+    opacity: 0.85;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-gold);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  /* CALENDAR CONTAINER */
+  .calendar-wrapper {
+    max-width: 900px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+  }
+
+  /* MONTH NAV */
+  .month-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.2rem;
+    gap: 1rem;
+  }
+  .nav-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border-gold);
+    color: var(--gold);
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-btn:hover {
+    background: var(--saffron);
+    color: white;
+    border-color: var(--saffron);
+    transform: scale(1.1);
+  }
+  .month-info {
+    text-align: center;
+    flex: 1;
+  }
+  .month-name-en {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .month-name-ta {
+    font-family: 'Noto Serif Tamil', serif;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+  .year-name {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.1rem;
+  }
+
+  /* CALENDAR GRID */
+  .calendar-grid {
+    background: var(--card-bg);
+    border: 1px solid var(--border-gold);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(212,160,23,0.2);
+  }
+  .weekday-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background: rgba(212,160,23,0.1);
+    border-bottom: 1px solid var(--border-gold);
+  }
+  .weekday-cell {
+    text-align: center;
+    padding: 0.6rem 0.3rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .weekday-cell.sunday { color: var(--saffron); }
+  .weekday-cell.saturday { color: #60A5FA; }
+
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+  }
+
+  .day-cell {
+    border-right: 1px solid rgba(212,160,23,0.1);
+    border-bottom: 1px solid rgba(212,160,23,0.1);
+    padding: 0.4rem 0.3rem;
+    min-height: 80px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.18s, transform 0.15s;
+    overflow: hidden;
+  }
+  .day-cell:nth-child(7n) { border-right: none; }
+  .day-cell:hover {
+    background: rgba(255,107,0,0.12);
+    transform: scale(1.03);
+    z-index: 2;
+  }
+  .day-cell.empty {
+    background: rgba(0,0,0,0.2);
+    cursor: default;
+    pointer-events: none;
+  }
+  .day-cell.today {
+    background: rgba(255,107,0,0.2);
+    border: 2px solid var(--saffron) !important;
+  }
+  .day-cell.today .day-num { color: var(--saffron); }
+  .day-cell.sunday .day-num { color: #FCA5A5; }
+  .day-cell.saturday .day-num { color: #93C5FD; }
+
+  .day-num {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-light);
+    line-height: 1;
+  }
+  .day-tamil-num {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    line-height: 1;
+    margin-top: 1px;
+  }
+  .day-star {
+    font-size: 0.62rem;
+    color: var(--gold);
+    margin-top: 2px;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .day-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin-top: 3px;
+  }
+  .day-tag {
+    font-size: 0.52rem;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .tag-amavasai { background: rgba(107,33,168,0.7); color: #E9D5FF; }
+  .tag-pournami  { background: rgba(30,64,175,0.7);  color: #BFDBFE; }
+  .tag-festival  { background: rgba(6,95,70,0.7);    color: #A7F3D0; }
+  .tag-hero      { background: rgba(146,64,14,0.7);  color: #FDE68A; }
+  .tag-ekadasi   { background: rgba(126,34,206,0.5); color: #DDD6FE; }
+  .tag-pradosham { background: rgba(180,83,9,0.6);   color: #FED7AA; }
+
+  /* SLIDE ANIMATION */
+  .calendar-grid.slide-left {
+    animation: slideLeft 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+  .calendar-grid.slide-right {
+    animation: slideRight 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+  @keyframes slideLeft {
+    from { opacity: 0; transform: translateX(60px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes slideRight {
+    from { opacity: 0; transform: translateX(-60px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  /* MODAL OVERLAY */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .modal-card {
+    background: linear-gradient(145deg, #2D1200, #1A0800);
+    border: 1px solid var(--border-gold);
+    border-radius: 20px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 0 1px rgba(212,160,23,0.15);
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    scrollbar-width: thin;
+    scrollbar-color: var(--saffron) transparent;
+  }
+  .modal-overlay.open .modal-card {
+    transform: scale(1) translateY(0);
+  }
+
+  .modal-header {
+    background: linear-gradient(135deg, rgba(255,107,0,0.3), rgba(212,160,23,0.15));
+    padding: 1.5rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--border-gold);
+    border-radius: 20px 20px 0 0;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--text-light);
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { background: var(--deep-red); }
+
+  .modal-date-big {
+    font-family: 'Noto Serif Tamil', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .modal-date-info {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+  }
+  .modal-slogan {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    color: var(--saffron);
+    font-style: italic;
+    font-family: 'Noto Serif Tamil', serif;
+  }
+
+  .modal-body {
+    padding: 1.2rem 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .info-section {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(212,160,23,0.15);
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+  }
+  .info-section-title {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .info-section-title::before {
+    content: '';
+    display: block;
+    width: 18px; height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+  .info-content {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+  .time-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+  .time-block {
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+    text-align: center;
+  }
+  .time-block.good {
+    background: rgba(22,163,74,0.15);
+    border: 1px solid rgba(22,163,74,0.3);
+  }
+  .time-block.bad {
+    background: rgba(220,38,38,0.12);
+    border: 1px solid rgba(220,38,38,0.25);
+  }
+  .time-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.2rem;
+  }
+  .time-block.good .time-label { color: var(--good-green); }
+  .time-block.bad .time-label { color: var(--bad-red); }
+  .time-value {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-light);
+  }
+
+  .tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .modal-tag {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  /* FOOTER */
+  .site-footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    border-top: 1px solid var(--border-gold);
+    margin-top: 2rem;
+    opacity: 0.7;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--saffron); border-radius: 3px; }
+
+  @media (max-width: 520px) {
+    .day-cell { min-height: 62px; padding: 0.3rem 0.2rem; }
+    .day-num { font-size: 0.9rem; }
+    .day-star { display: none; }
+    .modal-date-big { font-size: 2rem; }
+    .modal-body { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-ornament">॥ ஓம் ॥</div>
+  <h1 class="site-title">தமிழ் பஞ்சாங்கம்</h1>
+  <p class="site-subtitle">ஜெயந்தி வருடம் • 2026</p>
+  <p class="today-slogan" id="headerSlogan">நாளை நன்றாக இருக்கும், நல்லவர்களுடன் இருங்கள்</p>
+</header>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#6B21A8"></div> அமாவாசை</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#1E40AF"></div> பௌர்ணமி</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#065F46"></div> திருவிழா</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#92400E"></div> தமிழ் தலைவர்</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#FF6B00"></div> இன்று</div>
+</div>
+
+<div class="calendar-wrapper">
+  <div class="month-nav">
+    <button class="nav-btn" id="prevBtn" aria-label="முந்தைய மாதம்">&#8592;</button>
+    <div class="month-info">
+      <div class="month-name-en" id="monthNameEn"></div>
+      <div class="month-name-ta" id="monthNameTa"></div>
+      <div class="year-name" id="yearName"></div>
+    </div>
+    <button class="nav-btn" id="nextBtn" aria-label="அடுத்த மாதம்">&#8594;</button>
+  </div>
+  <div class="calendar-grid" id="calendarGrid">
+    <div class="weekday-header">
+      <div class="weekday-cell sunday">ஞாயிறு</div>
+      <div class="weekday-cell">திங்கள்</div>
+      <div class="weekday-cell">செவ்வாய்</div>
+      <div class="weekday-cell">புதன்</div>
+      <div class="weekday-cell">வியாழன்</div>
+      <div class="weekday-cell">வெள்ளி</div>
+      <div class="weekday-cell saturday">சனி</div>
+    </div>
+    <div class="days-grid" id="daysGrid"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-card" id="modalCard">
+    <div class="modal-header">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-date-big" id="mDateBig"></div>
+      <div class="modal-date-info" id="mDateInfo"></div>
+      <div class="modal-slogan" id="mSlogan"></div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <p>🌸 தமிழ் பஞ்சாங்கம் 2026 • அனைத்து நாட்களும் நல்லதே! 🌸</p>
+</footer>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────────────
+
+const TAMIL_MONTHS_EN = [
+  "January","February","March","April","May","June",
+  "July","August","September","October","November","December"
+];
+const TAMIL_MONTHS_TA = [
+  "தை","மாசி","பங்குனி","சித்திரை","வைகாசி","ஆனி",
+  "ஆடி","ஆவணி","புரட்டாசி","ஐப்பசி","கார்த்திகை","மார்கழி"
+];
+// Approximate Tamil month for each Gregorian month
+const GREG_TO_TAMIL_MONTH = [
+  "தை–மாசி","மாசி–பங்குனி","பங்குனி–சித்திரை","சித்திரை–வைகாசி",
+  "வைகாசி–ஆனி","ஆனி–ஆடி","ஆடி–ஆவணி","ஆவணி–புரட்டாசி",
+  "புரட்டாசி–ஐப்பசி","ஐப்பசி–கார்த்திகை","கார்த்திகை–மார்கழி","மார்கழி–தை"
+];
+
+const DAYS_TA = ["ஞாயிறு","திங்கள்","செவ்வாய்","புதன்","வியாழன்","வெள்ளி","சனி"];
+const TAMIL_NUMERALS = ["௦","௧","௨","௩","௪","௫","௬","௭","௮","௯","௧௦","௧௧","௧௨","௧௩","௧௪","௧௫","௧௬","௧௭","௧௮","௧௯","௨௦","௨௧","௨௨","௨௩","௨௪","௨௫","௨௬","௨௭","௨௮","௨௯","௩௦","௩௧","௩௨"];
+
+const NAKSHATRAS = [
+  "அசுவினி","பரணி","கார்த்திகை","ரோகிணி","மிருகசீரிடம்","திருவாதிரை",
+  "புனர்பூசம்","பூசம்","ஆயில்யம்","மகம்","பூரம்","உத்திரம்",
+  "அஸ்தம்","சித்திரை","சுவாதி","விசாகம்","அனுஷம்","கேட்டை",
+  "மூலம்","பூராடம்","உத்திராடம்","திருவோணம்","அவிட்டம்","சதயம்",
+  "பூரட்டாதி","உத்திரட்டாதி","ரேவதி"
+];
+
+const YOGAS = ["விஷ்கம்பம்","பிரீதி","ஆயுஷ்மான்","சௌபாக்யம்","சோபனம்","அதிகண்டம்","சுகர்மன்","திருதி","சூலம்","கண்டம்","விருத்தி","துருவம்","வியாகாதம்","அர்ஷணம்","ஆயோகன்","பரிகம்","சிவம்","சித்தம்","சாத்தியம்","சுபம்","சுக்கிரம்","பிரம்மம்","இந்திரம்","வைதிருதி","விஷ்டி","பவம்","பாலவம்"];
+
+const KARANAS = ["கிம்ஸ்துக்னம்","பவம்","பாலவம்","கௌலவம்","தைதுலம்","கரஜம்","வணிஜம்","விஷ்டி","சகுனி","சதுஷ்பாதம்","நாகம்"];
+
+const SLOGANS = [
+  "நன்றி மறவாதே, நலம் தவறாதே!",
+  "அன்பே சிவம், அதுவே வாழ்க்கை!",
+  "நல்லது நினை, நல்லது நடக்கும்!",
+  "உழைப்பே உயர்வு தரும்!",
+  "தமிழ் வாழும், நாடு வாழும்!",
+  "விடாமுயற்சியே வெற்றியின் சாவி!",
+  "இன்னல் கடந்தால் இன்பம் காணலாம்!",
+  "தெய்வம் தொழாலும் தெய்வம் துணை!",
+  "கல்வியே கண், கற்பவன் மகான்!",
+  "அறம் செய்ய விரும்பு!",
+  "பொறுமை என்பது மண்ணின் குணம்!",
+  "நல்ல எண்ணம் நல்வாழ்வு தரும்!",
+  "ஒற்றுமையே உயர்வு!",
+  "சேவையே மேலான தொழில்!",
+  "இன்றே நல்லது செய்!",
+  "அன்பால் வெல்லலாம் அனைத்தையும்!",
+  "ஆரோக்கியமே ஆயிரம் பொன்!",
+  "தாய்மொழி தமிழ் பெருமை!",
+  "இயற்கையோடு வாழ்வோம்!",
+  "தூய்மையே தெய்வீகம்!",
+  "வேரின்றி மரம் இல்லை, மூலமின்றி வாழ்வு இல்லை!",
+  "ஞானமே உண்மையான செல்வம்!",
+  "கடின உழைப்பே கனவை நனவாக்கும்!",
+  "நல்வழியில் நட, நலம் நீடிக்கும்!",
+  "தமிழ்த் தாயே வணக்கம்!",
+  "நம்பிக்கையே நவ சக்தி!",
+  "ஒவ்வொரு நாளும் ஒரு வாய்ப்பு!",
+  "நாடும் மொழியும் உயிரும் ஒன்று!",
+  "மனித நேயமே மதிப்பு!",
+  "வாழ்க வையகம், வாழ்க வளமுடன்!",
+  "தருமம் தலைகாக்கும்!"
+];
+
+const ASTRO_CONTENT = [
+  { rasi: "மேஷம்", benefit: "தைரியமும் தலைமைத்துவமும் மேலிடும்", lucky: "சிவப்பு", num: "9" },
+  { rasi: "ரிஷபம்", benefit: "பொருளாதார வளம் பெருகும், உடல்நலம் சிறக்கும்", lucky: "பச்சை", num: "6" },
+  { rasi: "மிதுனம்", benefit: "புதிய நட்பு ஏற்படும், பயணம் நல்லது", lucky: "மஞ்சள்", num: "5" },
+  { rasi: "கடகம்", benefit: "குடும்ப ஒற்றுமை அதிகரிக்கும்", lucky: "வெண்மை", num: "2" },
+  { rasi: "சிம்மம்", benefit: "புகழும் பதவியும் கூடும்", lucky: "தங்க நிறம்", num: "1" },
+  { rasi: "கன்னி", benefit: "தொழிலில் முன்னேற்றம் உண்டாகும்", lucky: "நீலம்", num: "5" },
+  { rasi: "துலாம்", benefit: "நீதியும் நேர்மையும் வெல்லும்", lucky: "வெண்ணீலம்", num: "6" },
+  { rasi: "விருச்சிகம்", benefit: "ஆத்மிக சக்தி பெருகும்", lucky: "சிவப்பு", num: "9" },
+  { rasi: "தனுசு", benefit: "கல்வி மற்றும் பயண வாய்ப்பு சிறக்கும்", lucky: "மஞ்சள்", num: "3" },
+  { rasi: "மகரம்", benefit: "கடின உழைப்பு வெற்றி தரும்", lucky: "கருப்பு", num: "8" },
+  { rasi: "கும்பம்", benefit: "சமூக சேவை வாய்ப்பு கிடைக்கும்", lucky: "நீலம்", num: "4" },
+  { rasi: "மீனம்", benefit: "ஆன்மீக ஞானம் பெருகும்", lucky: "கடல் நீலம்", num: "7" },
+];
+
+// Special days for 2026 (YYYY-MM-DD)
+const SPECIAL_DAYS = {
+  "2026-01-14": { tags: ["festival"], label: "பொங்கல் 🌾", desc: "தமிழரின் மிகப்பெரிய அறுவடை திருவிழா. சூரியனை வழிபடும் நாள்." },
+  "2026-01-15": { tags: ["festival"], label: "மாட்டுப் பொங்கல் 🐄", desc: "நாடு வளர்க்கும் மாடுகளை பூஜிக்கும் புனித நாள்." },
+  "2026-01-16": { tags: ["festival"], label: "காணும் பொங்கல்", desc: "உறவினரை சந்தித்து மகிழும் மங்கள நாள்." },
+  "2026-01-26": { tags: ["festival"], label: "குடியரசு தினம் 🇮🇳", desc: "இந்தியா குடியரசாக மாறிய நினைவு நாள் (1950)." },
+  "2026-02-10": { tags: ["amavasai"], label: "அமாவாசை 🌑", desc: "பிதுர் வழிபாட்டிற்கு உகந்த நாள். முன்னோர்களை நினைத்து தர்ப்பணம் செய்யும் நாள்." },
+  "2026-02-24": { tags: ["pournami"], label: "மாசி பௌர்ணமி 🌕", desc: "மாசி மகம் — கடலில் நீராட புண்ணியம் தரும் நாள்." },
+  "2026-03-12": { tags: ["amavasai"], label: "அமாவாசை 🌑", desc: "பிதுர் தர்ப்பணத்திற்கு ஏற்ற புண்ணிய நாள்." },
+  "2026-03-25": { tags: ["pournami"], label: "பங்குனி பௌர்ணமி 🌕", desc: "பங்குனி உத்திரம் — முருகன் திருவிவாகம் கொண்டாடும் நாள்." },
+  "2026-04-04": { tags: ["festival", "hero"], label: "புரட்சி கவிஞர் பிறந்த நாள் 🌹", desc: "கவிஞர் சுப்பிரமணிய பாரதி பிறந்தநாள் (1882). 'வாழ்க நிரந்தரம், வாழ்க தமிழ்!' என்று பாடிய மகாகவி." },
+  "2026-04-14": { tags: ["festival"], label: "தமிழ் புத்தாண்டு 🎊", desc: "சித்திரை வருடம் துவங்கும் தமிழரின் புத்தாண்டு — 'பிரபவ' வருடம் தொடக்கம்." },
+  "2026-04-11": { tags: ["amavasai"], label: "அமாவாசை 🌑", desc: "சித்திரை அமாவாசை — திதி வழிபாட்டிற்கு மிகவும் சிறப்பானது." },
+  "2026-04-24": { tags: ["pournami"], label: "சித்திரை பௌர்ணமி 🌕", desc: "சித்திரை முழு நிலவு — சந்திர வழிபாட்டிற்கு ஏற்றது." },
+  "2026-05-11": { tags: ["amavasai"], label: "வைகாசி அமாவாசை 🌑", desc: "பிதுர் தர்ப்பணம் செய்வதற்கு மிகுந்த புண்ணியம் தரும் நாள்." },
+  "2026-05-14": { tags: ["hero"], label: "மே 14 - வீரபாண்டிய கட்டபொம்மன் 🌹", desc: "வீரபாண்டிய கட்டபொம்மன் நினைவு நாள். ஆங்கிலேயர்க்கு தலை வணங்காத வீரத் தலைவர்." },
+  "2026-05-23": { tags: ["pournami"], label: "வைகாசி பௌர்ணமி 🌕", desc: "வைகாசி விசாகம் — முருகன் பிறந்த நாள். திருவிழா கொண்டாடப்படும் நாள்." },
+  "2026-06-09": { tags: ["amavasai"], label: "ஆனி அமாவாசை 🌑", desc: "பிதுர் வழிபாட்டுக்கும் நதியில் நீராடவும் உகந்த நாள்." },
+  "2026-06-22": { tags: ["pournami"], label: "ஆனி பௌர்ணமி 🌕", desc: "ஆனி முழு நிலவு — சந்திர பகவான் வழிபாட்டிற்கு சிறந்த நாள்." },
+  "2026-07-03": { tags: ["festival"], label: "ஆடி பிறப்பு 🌊", desc: "ஆடி மாதம் துவக்கம் — அம்மன் வழிபாட்டிற்கு மிகவும் சிறப்பான மாதம்." },
+  "2026-07-09": { tags: ["amavasai"], label: "ஆடி அமாவாசை 🌑", desc: "ஆடி அமாவாசை — நீரோரங்களில் முன்னோர் வழிபாடு செய்யும் நாள்." },
+  "2026-07-18": { tags: ["hero"], label: "நேதாஜி சுபாஷ் 🌹", desc: "நேதாஜி சுபாஷ் சந்திர போஸ் நினைவு நாள் — 'தும் மு஝ே கூன் தோ, மை துமே ஆஸாதி துங்கா!'" },
+  "2026-07-22": { tags: ["pournami"], label: "ஆடி பௌர்ணமி 🌕", desc: "ஆடி முழு நிலவு — குரு பூஜைக்கும் மகாளய பூஜைக்கும் ஏற்றது." },
+  "2026-08-07": { tags: ["amavasai"], label: "ஆவணி அமாவாசை 🌑", desc: "ஆவணி அமாவாசை — பிதுர்கடன் செய்வதற்கு அரிய புண்ணிய நாள்." },
+  "2026-08-15": { tags: ["festival"], label: "சுதந்திர தினம் 🇮🇳", desc: "இந்தியா சுதந்திரம் பெற்ற நினைவு நாள் (1947). 'வந்தே மாதரம்!'" },
+  "2026-08-21": { tags: ["pournami"], label: "ஆவணி பௌர்ணமி 🌕", desc: "ஓணம் திருவிழா — கேரளாவில் கொண்டாடும் அறுவடை திருவிழா." },
+  "2026-09-06": { tags: ["amavasai"], label: "புரட்டாசி அமாவாசை 🌑", desc: "புரட்டாசி அமாவாசை — பிதுர் வழிபாட்டிற்கு மிகவும் சிறந்தது." },
+  "2026-09-19": { tags: ["pournami"], label: "புரட்டாசி பௌர்ணமி 🌕", desc: "புரட்டாசி முழு நிலவு — விஷ்ணு வழிபாட்டிற்கு புண்ணிய நாள்." },
+  "2026-10-02": { tags: ["hero"], label: "காந்தி ஜெயந்தி 🌹", desc: "மகாத்மா காந்தியடிகள் பிறந்தநாள் (1869). 'அகிம்சையே பரம தர்மம்' என்று வாழ்ந்து காட்டியவர்." },
+  "2026-10-05": { tags: ["amavasai"], label: "ஐப்பசி அமாவாசை 🌑", desc: "ஐப்பசி அமாவாசை — மகாளய பக்ஷம் முடிவடைகிறது." },
+  "2026-10-19": { tags: ["pournami", "festival"], label: "கோஜாகிர பௌர்ணமி 🌕", desc: "ஐப்பசி முழு நிலவு — லட்சுமி தேவி வழிபாட்டுக்கு மிகவும் சிறந்த நாள்." },
+  "2026-11-03": { tags: ["amavasai"], label: "கார்த்திகை அமாவாசை 🌑", desc: "கார்த்திகை அமாவாசை — தீபத்திருவிழா கொண்டாடும் மாதம் துவங்குகிறது." },
+  "2026-11-17": { tags: ["pournami", "festival"], label: "கார்த்திகை பௌர்ணமி 🌕🪔", desc: "கார்த்திகை தீபம் — திருவண்ணாமலையில் கிரிவலம் செல்வோர் நாள். மிகவும் புனிதமானது." },
+  "2026-11-20": { tags: ["hero"], label: "திலகர் நினைவு நாள் 🌹", desc: "பாலகங்காதர திலகர் நினைவு நாள். 'சுராஜ் என் பிறப்புரிமை' என்று முழங்கியவர்." },
+  "2026-12-03": { tags: ["amavasai"], label: "மார்கழி அமாவாசை 🌑", desc: "மார்கழி அமாவாசை — பிதுர் வழிபாடு மற்றும் திருவிழா தொடக்கம்." },
+  "2026-12-17": { tags: ["pournami"], label: "மார்கழி பௌர்ணமி 🌕", desc: "மார்கழி முழு நிலவு — திருவேங்கட கோவில் பிரம்மோற்சவம் நடைபெறும் நாள்." },
+  "2026-12-25": { tags: ["festival"], label: "கிறிஸ்துமஸ் 🎄", desc: "இயேசு கிறிஸ்து பிறந்தநாள். அன்பும் அமைதியும் பரவட்டும்!" },
+  // Ekadasi (approximate, one per month)
+  "2026-01-05": { tags: ["ekadasi"], label: "ஏகாதசி", desc: "வைகுண்ட ஏகாதசி — விஷ்ணு வழிபாட்டிற்கு மிகவும் சிறந்த நாள்." },
+  "2026-02-03": { tags: ["ekadasi"], label: "ஏகாதசி", desc: "ஏகாதசி விரதம் — நோன்பிருந்து விஷ்ணுவை வழிபடும் நாள்." },
+  "2026-04-08": { tags: ["pradosham"], label: "பிரதோஷம்", desc: "சிவபெருமான் வழிபாட்டிற்கு மிகவும் சிறந்த பிரதோஷ காலம்." },
+  "2026-05-23": { tags: ["pradosham"], label: "பிரதோஷம்", desc: "பிரதோஷ வழிபாடு — சிவனை நந்தியோடு வழிபடும் புண்ணிய நாள்." },
+};
+
+// Good/Bad times based on day of week (Rahu kalam etc.)
+const RAHU_KALAM = {
+  0: "04:30 – 06:00",  // Sunday
+  1: "07:30 – 09:00",  // Monday
+  2: "03:00 – 04:30",  // Tuesday
+  3: "12:00 – 01:30",  // Wednesday
+  4: "01:30 – 03:00",  // Thursday
+  5: "10:30 – 12:00",  // Friday
+  6: "09:00 – 10:30"   // Saturday
+};
+const YAMA_GANDAM = {
+  0: "12:00 – 01:30",
+  1: "10:30 – 12:00",
+  2: "09:00 – 10:30",
+  3: "07:30 – 09:00",
+  4: "06:00 – 07:30",
+  5: "03:00 – 04:30",
+  6: "01:30 – 03:00"
+};
+const GULIKA = {
+  0: "03:00 – 04:30",
+  1: "01:30 – 03:00",
+  2: "12:00 – 01:30",
+  3: "10:30 – 12:00",
+  4: "09:00 – 10:30",
+  5: "07:30 – 09:00",
+  6: "06:00 – 07:30"
+};
+const GOOD_TIME = {
+  0: "07:30 – 10:30",
+  1: "06:00 – 07:30",
+  2: "06:00 – 09:00",
+  3: "06:00 – 07:30",
+  4: "06:00 – 07:30",
+  5: "06:00 – 07:30",
+  6: "06:00 – 07:30"
+};
+const ABHIJIT = {
+  0: "11:48 – 12:36",
+  1: "11:48 – 12:36",
+  2: "11:48 – 12:36",
+  3: "11:48 – 12:36",
+  4: "11:48 – 12:36",
+  5: "11:48 – 12:36",
+  6: "11:48 – 12:36"
+};
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+let currentYear = 2026;
+let currentMonth = new Date().getMonth(); // 0-indexed
+if (new Date().getFullYear() !== 2026) { currentMonth = 0; }
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+function toTamilNum(n) {
+  return String(n).split('').map(d => TAMIL_NUMERALS[parseInt(d)]).join('');
+}
+function dateKey(y, m, d) {
+  return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
+function getNakshatra(y, m, d) {
+  const doy = Math.floor((new Date(y, m, d) - new Date(y, 0, 0)) / 86400000);
+  return NAKSHATRAS[(doy + 7) % NAKSHATRAS.length];
+}
+function getYoga(y, m, d) {
+  const doy = Math.floor((new Date(y, m, d) - new Date(y, 0, 0)) / 86400000);
+  return YOGAS[doy % YOGAS.length];
+}
+function getKarana(y, m, d) {
+  const doy = Math.floor((new Date(y, m, d) - new Date(y, 0, 0)) / 86400000);
+  return KARANAS[doy % KARANAS.length];
+}
+function getAstro(y, m, d) {
+  const doy = Math.floor((new Date(y, m, d) - new Date(y, 0, 0)) / 86400000);
+  return ASTRO_CONTENT[doy % ASTRO_CONTENT.length];
+}
+function getSlogan(y, m, d) {
+  const doy = Math.floor((new Date(y, m, d) - new Date(y, 0, 0)) / 86400000);
+  return SLOGANS[doy % SLOGANS.length];
+}
+function getTamilDate(y, m, d) {
+  // Approximate Tamil date
+  const tamilOffset = 14; // approx offset for Tamil month start
+  const day = d;
+  const tamilMonth = GREG_TO_TAMIL_MONTH[m];
+  // Simple Tamil day calculation
+  let tDay = day - tamilOffset;
+  if (tDay <= 0) tDay += 30;
+  return { month: tamilMonth, day: tDay };
+}
+
+// ─── RENDER CALENDAR ─────────────────────────────────────────────────────────
+function renderCalendar(dir) {
+  const grid = document.getElementById('calendarGrid');
+  const daysGrid = document.getElementById('daysGrid');
+
+  // Update header
+  document.getElementById('monthNameEn').textContent = TAMIL_MONTHS_EN[currentMonth] + ' ' + currentYear;
+  document.getElementById('monthNameTa').textContent = GREG_TO_TAMIL_MONTH[currentMonth];
+  document.getElementById('yearName').textContent = 'ஜெயந்தி வருடம் • ' + toTamilNum(currentYear);
+
+  // Slogan for today
+  const td = new Date();
+  document.getElementById('headerSlogan').textContent = '"' + getSlogan(td.getFullYear(), td.getMonth(), td.getDate()) + '"';
+
+  // Build days
+  const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+  const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+  const today = new Date();
+
+  let html = '';
+  // Empty cells
+  for (let i = 0; i < firstDay; i++) {
+    html += '<div class="day-cell empty"></div>';
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dow = new Date(currentYear, currentMonth, d).getDay();
+    const key = dateKey(currentYear, currentMonth, d);
+    const special = SPECIAL_DAYS[key];
+    const isToday = today.getDate() === d && today.getMonth() === currentMonth && today.getFullYear() === currentYear;
+    const nakshatra = getNakshatra(currentYear, currentMonth, d);
+    let classes = 'day-cell';
+    if (isToday) classes += ' today';
+    if (dow === 0) classes += ' sunday';
+    if (dow === 6) classes += ' saturday';
+
+    let tags = '';
+    if (special) {
+      special.tags.forEach(t => {
+        tags += `<span class="day-tag tag-${t}">${special.label.split(' ')[0]}</span>`;
+      });
+    }
+
+    html += `<div class="${classes}" onclick="openModal(${d})" data-date="${d}">
+      <div class="day-num">${d}</div>
+      <div class="day-tamil-num">${toTamilNum(d)}</div>
+      <div class="day-star">${nakshatra}</div>
+      ${tags ? `<div class="day-tags">${tags}</div>` : ''}
+    </div>`;
+  }
+  daysGrid.innerHTML = html;
+
+  // Animation
+  grid.classList.remove('slide-left', 'slide-right');
+  void grid.offsetWidth;
+  if (dir === 'left') grid.classList.add('slide-left');
+  else if (dir === 'right') grid.classList.add('slide-right');
+}
+
+// ─── MODAL ────────────────────────────────────────────────────────────────────
+function openModal(d) {
+  const dow = new Date(currentYear, currentMonth, d).getDay();
+  const key = dateKey(currentYear, currentMonth, d);
+  const special = SPECIAL_DAYS[key];
+  const nakshatra = getNakshatra(currentYear, currentMonth, d);
+  const yoga = getYoga(currentYear, currentMonth, d);
+  const karana = getKarana(currentYear, currentMonth, d);
+  const astro = getAstro(currentYear, currentMonth, d);
+  const slogan = getSlogan(currentYear, currentMonth, d);
+  const tDate = getTamilDate(currentYear, currentMonth, d);
+
+  const MONTH_TA_FULL = ["ஜனவரி","பிப்ரவரி","மார்ச்","ஏப்ரல்","மே","ஜூன்","ஜூலை","ஆகஸ்ட்","செப்டம்பர்","அக்டோபர்","நவம்பர்","டிசம்பர்"];
+
+  // Header
+  document.getElementById('mDateBig').textContent = `${toTamilNum(d)} ${MONTH_TA_FULL[currentMonth]}`;
+  document.getElementById('mDateInfo').textContent = `${DAYS_TA[dow]} • ${GREG_TO_TAMIL_MONTH[currentMonth]} ${toTamilNum(tDate.day)} • ${toTamilNum(currentYear)}`;
+  document.getElementById('mSlogan').textContent = `" ${slogan} "`;
+
+  // Body
+  let bodyHTML = '';
+
+  // Special event
+  if (special) {
+    let tagLabels = special.tags.map(t => {
+      const names = {amavasai:'அமாவாசை',pournami:'பௌர்ணமி',festival:'திருவிழா',hero:'தமிழ் தலைவர்',ekadasi:'ஏகாதசி',pradosham:'பிரதோஷம்'};
+      const colors = {amavasai:'tag-amavasai',pournami:'tag-pournami',festival:'tag-festival',hero:'tag-hero',ekadasi:'tag-ekadasi',pradosham:'tag-pradosham'};
+      return `<span class="modal-tag day-tag ${colors[t]}">${names[t]}</span>`;
+    }).join('');
+    bodyHTML += `<div class="info-section">
+      <div class="info-section-title">✨ சிறப்பு நாள்</div>
+      <div class="tags-row">${tagLabels}</div>
+      <div class="info-content" style="margin-top:0.5rem"><strong style="color:var(--gold-light)">${special.label}</strong><br>${special.desc}</div>
+    </div>`;
+  }
+
+  // Panchang
+  bodyHTML += `<div class="info-section">
+    <div class="info-section-title">🔯 பஞ்சாங்கம்</div>
+    <div class="info-content">
+      <table style="width:100%;border-collapse:collapse;font-size:0.85rem">
+        <tr><td style="color:var(--text-muted);padding:3px 0;width:45%">நட்சத்திரம்</td><td style="color:var(--gold-light);font-weight:600">${nakshatra}</td></tr>
+        <tr><td style="color:var(--text-muted);padding:3px 0">யோகம்</td><td style="color:var(--gold-light);font-weight:600">${yoga}</td></tr>
+        <tr><td style="color:var(--text-muted);padding:3px 0">கரணம்</td><td style="color:var(--gold-light);font-weight:600">${karana}</td></tr>
+        <tr><td style="color:var(--text-muted);padding:3px 0">ராசி</td><td style="color:var(--gold-light);font-weight:600">${astro.rasi}</td></tr>
+      </table>
+    </div>
+  </div>`;
+
+  // Good/Bad time
+  bodyHTML += `<div class="info-section">
+    <div class="info-section-title">⏰ நேர பலன்</div>
+    <div class="time-grid">
+      <div class="time-block good">
+        <div class="time-label">🌟 நல்ல நேரம்</div>
+        <div class="time-value">${GOOD_TIME[dow]}</div>
+        <div style="font-size:0.65rem;color:#86EFAC;margin-top:2px">அபிஜித் முகூர்த்தம்</div>
+        <div class="time-value" style="font-size:0.75rem">${ABHIJIT[dow]}</div>
+      </div>
+      <div class="time-block bad">
+        <div class="time-label">⚠️ ராகு காலம்</div>
+        <div class="time-value">${RAHU_KALAM[dow]}</div>
+        <div style="font-size:0.65rem;color:#FCA5A5;margin-top:2px">யம கண்டம்</div>
+        <div class="time-value" style="font-size:0.75rem">${YAMA_GANDAM[dow]}</div>
+      </div>
+    </div>
+    <div style="margin-top:0.6rem;font-size:0.78rem;color:var(--text-muted)">குளிகை: <span style="color:#FCD34D">${GULIKA[dow]}</span> — தவிர்க்கவும்</div>
+  </div>`;
+
+  // Astrology benefit
+  bodyHTML += `<div class="info-section">
+    <div class="info-section-title">🌠 ஜோதிட பலன்</div>
+    <div class="info-content">
+      <div style="margin-bottom:0.4rem">${astro.benefit}</div>
+      <div style="font-size:0.8rem;color:var(--text-muted)">அதிர்ஷ்ட நிறம்: <strong style="color:var(--gold-light)">${astro.lucky}</strong> &nbsp;|&nbsp; அதிர்ஷ்ட எண்: <strong style="color:var(--gold-light)">${astro.num}</strong></div>
+    </div>
+  </div>`;
+
+  // Day mantra
+  const mantras = {
+    0: "ஓம் சூர்யாய நமஹ — ஞாயிறு தேவனை வணங்குவோம்",
+    1: "ஓம் சோமாய நமஹ — சந்திரனை வணங்குவோம்",
+    2: "ஓம் அங்காரகாய நமஹ — செவ்வாயை வணங்குவோம்",
+    3: "ஓம் புதாய நமஹ — புதனை வணங்குவோம்",
+    4: "ஓம் குரவே நமஹ — குருவை வணங்குவோம்",
+    5: "ஓம் சுக்ராய நமஹ — வெள்ளியை வணங்குவோம்",
+    6: "ஓம் சனைஸ்சராய நமஹ — சனியை வணங்குவோம்"
+  };
+  const vedam = ["ரிக் வேதம்","யஜுர் வேதம்","சாம வேதம்","அதர்வண வேதம்"];
+  const doyForVeda = Math.floor((new Date(currentYear, currentMonth, d) - new Date(currentYear, 0, 0)) / 86400000);
+  bodyHTML += `<div class="info-section">
+    <div class="info-section-title">🙏 நாளின் மந்திரம்</div>
+    <div class="info-content" style="font-family:'Noto Serif Tamil',serif;color:var(--gold-light);font-size:0.88rem">${mantras[dow]}</div>
+  </div>`;
+
+  document.getElementById('modalBody').innerHTML = bodyHTML;
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ─── EVENTS ───────────────────────────────────────────────────────────────────
+document.getElementById('prevBtn').addEventListener('click', () => {
+  currentMonth--;
+  if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+  renderCalendar('right');
+});
+document.getElementById('nextBtn').addEventListener('click', () => {
+  currentMonth++;
+  if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+  renderCalendar('left');
+});
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+renderCalendar('left');
+</script>
+</body>
+</html>
